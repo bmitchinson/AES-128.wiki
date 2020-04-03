@@ -49,10 +49,12 @@ All other files are grouped collections of functions.
 <p align="center">
   <a href="/"><img align="center" width="200" src="https://i.imgur.com/FeX56Dq.png"></a>
 </p>
+
   - it's inverse `invMixColumns.py` does the same multiplication process on a column basis, but using a different polynomial, shown here:
 <p align="center">
   <a href="/"><img align="center" width="200" src="https://i.imgur.com/XHJl7TN.png"></a>
 </p>
+
 - [`sBox.py`](https://github.com/bmitchinson/AES-128/blob/master/sBox.py)
   - Although it's been mathematically engineered to have a complex set of combinations of arithmetic sBox is merely a lookup table that is referred to byte by byte in the above described process.
 - [`shiftRows.py`](https://github.com/bmitchinson/AES-128/blob/master/shiftRows.py)
