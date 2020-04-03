@@ -1,7 +1,26 @@
 The following report documents the object oriented structure for the implementation of AES-128 to fulfill [FIPS197](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.197.pdf)
 
 ## AES Overview
-AES is a 128 bit block size symmetric cipher that may also be implemented in sizes of 192 and 256. It is the first used by the US Government to protect even 
+AES is a 128 bit block size symmetric cipher that may also be implemented in sizes of 192 and 256. It is the first public encryption scheme used by the US Government to protect both "SECRET" and "TOP-SECRET" documents within the NSA, and is a stable of encryption to this day, due to Gigabit/sec speeds of decryption with select processors. AES128 involves a preliminary round or the "key whitening" round, followed by 9 "core" rounds of additional encryption, and a closing round, for a total of 11 rounds. 
+
+### How it works
+
+The preliminary round initializes a list of 44 "words" in a process called key expansion, where out of the 16 byte key alone, 176 bytes total are created, to be XOR'd with the encryption state once per round to implement confusion into the algorithm, in-between other operations that implement diffusion. Part of this process involves looking up bytes in a mathematically engineered lookup table, called the sBox.
+
+With the words created, we can begin encryption by XORing our first sequence of 4 words with the current state, this is the entirety of round 0, the prelim round. In every round there after, the state is 
+
+1.) "confused" further with an additional s_box lookup at the byte level called "subByte"
+
+2.) "shifted" in a linear cyclic pattern called "shiftRows"
+
+3.) "mixed" with a complex process of diffusion utilizing Galois or "Finite" Fields in 
+combination called "mixColumns".
+
+4.) "added" (XORd) again with another sequence of 4 words.
+
+Each one of these operations is explained in further detail down below.
+
+The final round consists of the previous methods, with the exception of an additional "mixColumns" call.
 
 ## Code Overview
 All demos utilize the same 3 basic classes for reusability. 
@@ -20,7 +39,7 @@ By representing this state in its own instance, almost every function in the pro
 
 All other files are grouped collections of functions.
 - [`keyExpansion.py`](https://github.com/bmitchinson/AES-128/blob/master/keyExpansion.py)
-  - keyExpansion is used by both the Encrypt and Decrypt class to generate a group of 44 "words" (a word = 4 bytes of hex data). This sequence of words is pulled in once during every round. 
+  - The process of key expansion is described above in great length. The funciton is used by both the Encrypt and Decrypt class to generate a group of 44 words, which are then used in the addKeyRound step once per round, by XORing a sequence of 4 words with the current encryption state. This happens a total of 11 times.
 - [`mixColumns.py`](https://github.com/bmitchinson/AES-128/blob/master/mixColumns.py)
 - [`sBox.py`](https://github.com/bmitchinson/AES-128/blob/master/sBox.py)
 - [`shiftRows.py`](https://github.com/bmitchinson/AES-128/blob/master/shiftRows.py)
